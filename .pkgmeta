@@ -1,0 +1,12 @@
+package-as: DarkSoulsLocations
+enable-nolib-creation: no
+
+manual-changelog: CHANGELOG.md
+
+ignore:
+  - dist
+  - README.md
+  - LICENSE
+  - .gitignore
+  - .pkgmeta
+  - docs
