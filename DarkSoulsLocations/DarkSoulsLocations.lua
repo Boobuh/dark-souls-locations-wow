@@ -4,25 +4,31 @@
 
   Shows a centered location title with an expanding rule and plays a
   discovery sound when the player enters a new zone / subzone.
+
+  Visual target: Dark Souls "New Londo Ruins" banner — elegant Garamond-like
+  serif, title case, thin rule that fades at both ends.
 ]]
 
 local ADDON_NAME = ...
-local FONT_PATH = "Interface\\AddOns\\DarkSoulsLocations\\Media\\Fonts\\Cinzel-Regular.ttf"
-local FONT_BOLD_PATH = "Interface\\AddOns\\DarkSoulsLocations\\Media\\Fonts\\Cinzel-Bold.ttf"
+local FONT_PATH = "Interface\\AddOns\\DarkSoulsLocations\\Media\\Fonts\\CormorantGaramond-Regular.ttf"
+local FONT_MEDIUM_PATH = "Interface\\AddOns\\DarkSoulsLocations\\Media\\Fonts\\CormorantGaramond-Medium.ttf"
+local FONT_SEMIBOLD_PATH = "Interface\\AddOns\\DarkSoulsLocations\\Media\\Fonts\\CormorantGaramond-SemiBold.ttf"
 local SOUND_PATH = "Interface\\AddOns\\DarkSoulsLocations\\Media\\Sounds\\new-area.ogg"
+local LINE_PATH = "Interface\\AddOns\\DarkSoulsLocations\\Media\\Textures\\fade-line"
 
 local DEFAULTS = {
   enabled = true,
   playSound = true,
   showSubzones = true,
   hideBlizzard = true,
-  fontSize = 42,
+  fontSize = 48,
   holdSeconds = 3.2,
   fadeIn = 1.1,
   fadeOut = 1.4,
-  lineExpand = 1.0,
+  lineExpand = 1.15,
   soundScale = 0.85,
-  yOffset = 40,
+  -- Sit above the player model / name + guild plate (screen center is mid-character).
+  yOffset = 170,
 }
 
 local db
@@ -62,6 +68,32 @@ local function Clamp(v, lo, hi)
   return v
 end
 
+-- New Londo Ruins style: Title Case (not ALL CAPS / not Cinzel stone display).
+local function FormatLocationName(s)
+  if not s or s == "" then
+    return s
+  end
+  local letters = 0
+  local upper = 0
+  for i = 1, #s do
+    local b = s:byte(i)
+    if (b >= 65 and b <= 90) or (b >= 97 and b <= 122) then
+      letters = letters + 1
+      if b >= 65 and b <= 90 then
+        upper = upper + 1
+      end
+    end
+  end
+  -- Only rewrite when the game/API handed us shouting caps.
+  if letters > 0 and upper / letters >= 0.85 then
+    local lower = s:lower()
+    return (lower:gsub("(%a)([%w']*)", function(a, rest)
+      return a:upper() .. rest
+    end))
+  end
+  return s
+end
+
 ---------------------------------------------------------------------------
 -- UI
 ---------------------------------------------------------------------------
@@ -69,32 +101,54 @@ end
 local root = CreateFrame("Frame", "DarkSoulsLocationsFrame", UIParent)
 root:SetFrameStrata("HIGH")
 root:SetFrameLevel(100)
-root:SetSize(900, 120)
+root:SetSize(1100, 140)
 root:SetPoint("CENTER", UIParent, "CENTER", 0, DEFAULTS.yOffset)
 root:Hide()
 root:SetAlpha(0)
 
+-- Soft glow layer behind the title (DS white bloom).
+local glow = root:CreateFontString(nil, "ARTWORK")
+glow:SetPoint("CENTER", root, "CENTER", 0, 10)
+glow:SetJustifyH("CENTER")
+glow:SetTextColor(1, 1, 1, 0.22)
+glow:SetShadowColor(0, 0, 0, 0)
+glow:SetShadowOffset(0, 0)
+
 local title = root:CreateFontString(nil, "OVERLAY")
-title:SetPoint("CENTER", root, "CENTER", 0, 8)
+title:SetPoint("CENTER", root, "CENTER", 0, 10)
 title:SetJustifyH("CENTER")
-title:SetTextColor(0.96, 0.95, 0.92, 1)
-title:SetShadowColor(0, 0, 0, 0.85)
+title:SetTextColor(0.98, 0.97, 0.94, 0.96)
+title:SetShadowColor(0, 0, 0, 0.55)
 title:SetShadowOffset(1, -1)
 
 local line = root:CreateTexture(nil, "ARTWORK")
-line:SetColorTexture(0.95, 0.94, 0.90, 0.92)
-line:SetHeight(1.5)
-line:SetPoint("TOP", title, "BOTTOM", 0, -14)
+line:SetTexture(LINE_PATH)
+line:SetHeight(3)
+-- New Londo: baseline almost kisses the rule (tiny gap, not a floating bar).
+line:SetPoint("TOP", title, "BOTTOM", 0, 1)
 line:SetWidth(1)
+line:SetVertexColor(1, 1, 1, 0.95)
+if line.SetBlendMode then
+  line:SetBlendMode("ADD")
+end
 
 local function ApplyFont()
   local size = (db and db.fontSize) or DEFAULTS.fontSize
-  local ok = title:SetFont(FONT_BOLD_PATH, size, "")
-  if not ok then
-    ok = title:SetFont(FONT_PATH, size, "")
+  local glowSize = size + 2
+  local function try(fs, path, sz)
+    return fs:SetFont(path, sz, "")
   end
+  local ok = try(title, FONT_MEDIUM_PATH, size)
+    or try(title, FONT_PATH, size)
+    or try(title, FONT_SEMIBOLD_PATH, size)
   if not ok then
     title:SetFont(STANDARD_TEXT_FONT, size, "")
+  end
+  ok = try(glow, FONT_MEDIUM_PATH, glowSize)
+    or try(glow, FONT_PATH, glowSize)
+    or try(glow, FONT_SEMIBOLD_PATH, glowSize)
+  if not ok then
+    glow:SetFont(STANDARD_TEXT_FONT, glowSize, "")
   end
 end
 
@@ -119,13 +173,16 @@ end
 local function AnimateReveal(text)
   StopAnimation()
   ApplyFont()
+  text = FormatLocationName(text)
   title:SetText(text)
+  glow:SetText(text)
 
   local fadeIn = db.fadeIn or DEFAULTS.fadeIn
   local hold = db.holdSeconds or DEFAULTS.holdSeconds
   local fadeOut = db.fadeOut or DEFAULTS.fadeOut
   local expand = db.lineExpand or DEFAULTS.lineExpand
-  local targetWidth = Clamp(title:GetStringWidth() * 1.55, 220, 780)
+  -- Rule stretches past the glyph width and fades at the ends via texture alpha.
+  local targetWidth = Clamp(title:GetStringWidth() * 2.35, 320, 980)
 
   root:ClearAllPoints()
   root:SetPoint("CENTER", UIParent, "CENTER", 0, db.yOffset or DEFAULTS.yOffset)
@@ -145,15 +202,12 @@ local function AnimateReveal(text)
 
     local elapsed = GetTime() - t0
 
-    -- Expanding rule (center-out feel via width growth)
     local expandT = Clamp(elapsed / expand, 0, 1)
-    -- ease-out cubic
     local e = 1 - (1 - expandT) ^ 3
     line:SetWidth(1 + (targetWidth - 1) * e)
 
     if elapsed < fadeIn then
       local a = elapsed / fadeIn
-      -- ease-in
       root:SetAlpha(a * a)
       return
     end
@@ -190,7 +244,6 @@ local function SetBlizzardZoneTextHidden(hidden)
       SubZoneTextFrame:Hide()
     end
   else
-    -- Best-effort restore; full restore needs /reload after toggling off.
     ZoneTextFrame:RegisterEvent("ZONE_CHANGED")
     ZoneTextFrame:RegisterEvent("ZONE_CHANGED_INDOORS")
     ZoneTextFrame:RegisterEvent("ZONE_CHANGED_NEW_AREA")
@@ -257,6 +310,13 @@ events:SetScript("OnEvent", function(_, event, arg1)
       return
     end
     DarkSoulsLocationsDB = CopyDefaults(DEFAULTS, DarkSoulsLocationsDB)
+    if DarkSoulsLocationsDB.yOffset == 40 then
+      DarkSoulsLocationsDB.yOffset = DEFAULTS.yOffset
+    end
+    -- Migrate old Cinzel-era font size toward New Londo scale.
+    if DarkSoulsLocationsDB.fontSize == 42 then
+      DarkSoulsLocationsDB.fontSize = DEFAULTS.fontSize
+    end
     db = DarkSoulsLocationsDB
     ApplyFont()
     return
@@ -270,7 +330,6 @@ events:SetScript("OnEvent", function(_, event, arg1)
   end
 
   if event == "PLAYER_ENTERING_WORLD" then
-    -- Fresh world entry: allow the same zone to show again after a reload/login.
     lastShownKey = nil
     After(0.6, function()
       MaybeShow(false)
@@ -278,7 +337,6 @@ events:SetScript("OnEvent", function(_, event, arg1)
     return
   end
 
-  -- Zone transitions
   After(0.15, function()
     MaybeShow(false)
   end)
@@ -301,7 +359,7 @@ SlashCmdList.DARKSOULSLOCATIONS = function(msg)
 
   if msg == "test" then
     local zone = select(1, CurrentLocation())
-    AnimateReveal((zone ~= "" and zone) or "Firelink Shrine")
+    AnimateReveal((zone ~= "" and zone) or "New Londo Ruins")
     return
   end
 

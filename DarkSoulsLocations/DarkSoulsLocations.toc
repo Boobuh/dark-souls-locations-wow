@@ -2,7 +2,7 @@
 ## Title: Dark Souls Locations
 ## Notes: Dark Souls-style zone name reveal and discovery sound when you enter a new location.
 ## Author: Boobuh
-## Version: 1.0.0
+## Version: 1.0.2
 ## SavedVariables: DarkSoulsLocationsDB
 ## X-Category: Interface Enhancements
 ## X-Website: https://github.com/Boobuh/dark-souls-locations-wow

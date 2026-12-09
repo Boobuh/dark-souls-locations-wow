@@ -33,8 +33,9 @@ This addon is **inspired by** Dark Souls location banners. It does **not** ship 
 
 | Asset | Choice | License |
 | --- | --- | --- |
-| Title font | [Cinzel](https://github.com/NDISCOVER/Cinzel) (Regular + Bold) — classic Roman inscription serif used by many Souls-like UIs | SIL Open Font License 1.1 (`Media/Fonts/OFL.txt`) |
-| Discovery sound | Original synthesized low gong + soft shimmer (`Media/Sounds/new-area.ogg`) | CC0 (original to this repo) |
+| Title font | [Cormorant Garamond](https://github.com/CatharsisFonts/Cormorant) (Regular / Medium) — elegant Garamond-like serif closer to DS “New Londo Ruins” | SIL Open Font License 1.1 (`Media/Fonts/OFL.txt`) |
+| Underline | Soft fade-at-ends rule (`Media/Textures/fade-line`) | Original to this repo |
+| Discovery sound | `Media/Sounds/new-area.ogg` | See `Media/Sounds/SOURCES.md` |
 
 The authentic Dark Souls “new area” stinger (e.g. clips like [this YouTube reference](https://www.youtube.com/watch?v=UVg5Mnj02zA)) is **copyrighted**. Soundboard / ripped game files are not free to redistribute. Drop your own licensed `.ogg` over `Media/Sounds/new-area.ogg` if you have rights to use it, then fully restart WoW.
 
@@ -45,10 +46,11 @@ DarkSoulsLocations/
   DarkSoulsLocations.toc
   DarkSoulsLocations.lua
   Media/
-    Fonts/   Cinzel-*.ttf + OFL.txt
-    Sounds/  new-area.ogg
+    Fonts/      CormorantGaramond-*.ttf + OFL.txt
+    Sounds/     new-area.ogg
+    Textures/   fade-line.png / .tga
 ```
 
 ## Status
 
-v1.0.0 — first working Forever build.
+v1.0.1 — Cormorant Garamond + faded rule (New Londo style).
