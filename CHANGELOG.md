@@ -2,8 +2,8 @@
 
 ## 1.0.2
 
-- Tighten title-to-rule spacing (New Londo baseline kiss).
-- Cormorant Garamond banner, title case, faded underline (from 1.0.1 work).
+- Tighten title-to-rule spacing to ~1–2px (New Londo baseline kiss).
+- Cormorant Garamond banner, title case, faded underline.
 
 ## 1.0.1
 

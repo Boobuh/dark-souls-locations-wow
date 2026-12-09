@@ -123,13 +123,23 @@ title:SetShadowOffset(1, -1)
 
 local line = root:CreateTexture(nil, "ARTWORK")
 line:SetTexture(LINE_PATH)
-line:SetHeight(3)
--- New Londo: baseline almost kisses the rule (tiny gap, not a floating bar).
-line:SetPoint("TOP", title, "BOTTOM", 0, 1)
+line:SetHeight(2)
 line:SetWidth(1)
 line:SetVertexColor(1, 1, 1, 0.95)
 if line.SetBlendMode then
   line:SetBlendMode("ADD")
+end
+
+-- FontString BOTTOM includes descent padding; pull the rule up so the visual
+-- gap under the glyphs is only ~1–2px (New Londo).
+local function LayoutLine()
+  local size = (db and db.fontSize) or DEFAULTS.fontSize
+  local pull = math.floor(size * 0.30) - 2
+  if pull < 2 then
+    pull = 2
+  end
+  line:ClearAllPoints()
+  line:SetPoint("TOP", title, "BOTTOM", 0, pull)
 end
 
 local function ApplyFont()
@@ -150,6 +160,7 @@ local function ApplyFont()
   if not ok then
     glow:SetFont(STANDARD_TEXT_FONT, glowSize, "")
   end
+  LayoutLine()
 end
 
 local function StopAnimation()
@@ -176,6 +187,7 @@ local function AnimateReveal(text)
   text = FormatLocationName(text)
   title:SetText(text)
   glow:SetText(text)
+  LayoutLine()
 
   local fadeIn = db.fadeIn or DEFAULTS.fadeIn
   local hold = db.holdSeconds or DEFAULTS.holdSeconds
