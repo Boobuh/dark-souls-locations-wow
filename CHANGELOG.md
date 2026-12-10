@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.4
+
+- Discovery sound plays at most once every 30 seconds.
+- Stops any still-playing discovery cue before starting a new one (no overlap).
+
+## 1.0.3
+
+- Longer discovery sound (~5s).
+
 ## 1.0.2
 
 - Tighten title-to-rule spacing to ~1–2px (New Londo baseline kiss).

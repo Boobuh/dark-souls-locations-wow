@@ -31,9 +31,13 @@ local DEFAULTS = {
   yOffset = 170,
 }
 
+local SOUND_COOLDOWN = 30
+
 local db
 local lastShownKey
 local animToken = 0
+local lastSoundAt = -SOUND_COOLDOWN
+local soundHandle
 
 local function After(delay, fn)
   if C_Timer and C_Timer.After then
@@ -171,17 +175,39 @@ local function StopAnimation()
   line:SetWidth(1)
 end
 
-local function PlayDiscoverySound()
+local function StopDiscoverySound()
+  if soundHandle and StopSound then
+    pcall(StopSound, soundHandle)
+  end
+  soundHandle = nil
+end
+
+-- force=true bypasses the 30s cooldown (slash preview only).
+local function PlayDiscoverySound(force)
   if not db or not db.playSound then
     return
   end
-  local ok = PlaySoundFile(SOUND_PATH, "Master")
-  if not ok and PlaySoundFile then
-    PlaySoundFile(SOUND_PATH)
+  local now = GetTime()
+  if not force and (now - lastSoundAt) < SOUND_COOLDOWN then
+    return
   end
+
+  -- Never overlap: kill any still-playing discovery cue first.
+  StopDiscoverySound()
+
+  local willPlay, handle = PlaySoundFile(SOUND_PATH, "Master")
+  if willPlay == false then
+    willPlay, handle = PlaySoundFile(SOUND_PATH)
+  end
+  -- Older clients may return only a boolean/handle as the first value.
+  if type(willPlay) == "number" and not handle then
+    handle = willPlay
+  end
+  soundHandle = handle
+  lastSoundAt = now
 end
 
-local function AnimateReveal(text)
+local function AnimateReveal(text, forceSound)
   StopAnimation()
   ApplyFont()
   text = FormatLocationName(text)
@@ -202,7 +228,7 @@ local function AnimateReveal(text)
   root:SetAlpha(0)
   line:SetWidth(1)
 
-  PlayDiscoverySound()
+  PlayDiscoverySound(forceSound)
 
   local token = animToken
   local t0 = GetTime()
@@ -371,7 +397,7 @@ SlashCmdList.DARKSOULSLOCATIONS = function(msg)
 
   if msg == "test" then
     local zone = select(1, CurrentLocation())
-    AnimateReveal((zone ~= "" and zone) or "New Londo Ruins")
+    AnimateReveal((zone ~= "" and zone) or "New Londo Ruins", true)
     return
   end
 
@@ -379,7 +405,7 @@ SlashCmdList.DARKSOULSLOCATIONS = function(msg)
     db.playSound = not db.playSound
     print("|cffffd100Dark Souls Locations|r sound:", db.playSound and "ON" or "OFF")
     if db.playSound then
-      PlayDiscoverySound()
+      PlayDiscoverySound(true)
     end
     return
   end

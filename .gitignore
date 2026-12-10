@@ -9,3 +9,5 @@
 
 # Local Cursor chat restore dumps — never commit
 docs/cursor-chats/
+
+.cf-env

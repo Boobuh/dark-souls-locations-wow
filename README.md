@@ -53,4 +53,4 @@ DarkSoulsLocations/
 
 ## Status
 
-v1.0.1 — Cormorant Garamond + faded rule (New Londo style).
+v1.0.4 — discovery sound at most once per 30s, never overlaps.

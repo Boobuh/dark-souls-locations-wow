@@ -2,7 +2,7 @@
 
 Upload ZIP (ready):
 
-`dist/DarkSoulsLocations-1.0.0.zip`
+`dist/DarkSoulsLocations-1.0.4.zip`
 
 ## Project fields
 
@@ -18,7 +18,7 @@ Upload ZIP (ready):
 | Summary | Dark Souls-style zone name reveal and discovery sound for WoW Forever. |
 | Game versions on file | Forever / `1.60.1` |
 | Release type | Release |
-| Display name | Dark Souls Locations 1.0.0 |
+| Display name | Dark Souls Locations 1.0.4 |
 
 ## Description (paste)
 
@@ -37,7 +37,7 @@ Source: https://github.com/Boobuh/dark-souls-locations-wow
 
 1. Log in at https://authors.curseforge.com/ as **Boobuh** (GitHub SSO).
 2. Create project → World of Warcraft → fill fields above.
-3. Upload `DarkSoulsLocations-1.0.0.zip`, tag **1.60.1 / Forever**, release type **Release**.
+3. Upload `DarkSoulsLocations-1.0.4.zip`, tag **1.60.1 / Forever**, release type **Release**.
 4. Wait for moderation. After approval, the listing syncs to the CurseForge app.
 
 ## Upload API (after project exists)
