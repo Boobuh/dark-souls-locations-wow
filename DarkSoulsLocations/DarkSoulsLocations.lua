@@ -22,7 +22,7 @@ local DEFAULTS = {
   showSubzones = true,
   hideBlizzard = true,
   fontSize = 48,
-  holdSeconds = 3.2,
+  holdSeconds = 3.5,
   fadeIn = 1.1,
   fadeOut = 1.4,
   lineExpand = 1.15,
@@ -32,11 +32,14 @@ local DEFAULTS = {
 }
 
 local SOUND_COOLDOWN = 30
+-- Must cover the full new-area.ogg length (incl. end pad). Never interrupt before this.
+local SOUND_DURATION = 5.8
 
 local db
 local lastShownKey
 local animToken = 0
 local lastSoundAt = -SOUND_COOLDOWN
+local soundEndsAt = 0
 local soundHandle
 
 local function After(delay, fn)
@@ -175,29 +178,35 @@ local function StopAnimation()
   line:SetWidth(1)
 end
 
-local function StopDiscoverySound()
-  if soundHandle and StopSound then
-    pcall(StopSound, soundHandle)
-  end
-  soundHandle = nil
-end
-
 -- force=true bypasses the 30s cooldown (slash preview only).
+-- Never StopSound mid-cue: Forever was cutting the ~5s file short when interrupted.
 local function PlayDiscoverySound(force)
   if not db or not db.playSound then
     return
   end
   local now = GetTime()
+
+  -- Let the current discovery cue finish completely.
+  if now < soundEndsAt then
+    return
+  end
+
   if not force and (now - lastSoundAt) < SOUND_COOLDOWN then
     return
   end
 
-  -- Never overlap: kill any still-playing discovery cue first.
-  StopDiscoverySound()
+  soundHandle = nil
 
-  local willPlay, handle = PlaySoundFile(SOUND_PATH, "Master")
-  if willPlay == false then
-    willPlay, handle = PlaySoundFile(SOUND_PATH)
+  -- Prefer Dialog / Master so SFX ducking is less likely to mute the tail.
+  local willPlay, handle
+  if PlaySoundFile then
+    willPlay, handle = PlaySoundFile(SOUND_PATH, "Dialog")
+    if willPlay == false or willPlay == nil then
+      willPlay, handle = PlaySoundFile(SOUND_PATH, "Master")
+    end
+    if willPlay == false or willPlay == nil then
+      willPlay, handle = PlaySoundFile(SOUND_PATH)
+    end
   end
   -- Older clients may return only a boolean/handle as the first value.
   if type(willPlay) == "number" and not handle then
@@ -205,6 +214,7 @@ local function PlayDiscoverySound(force)
   end
   soundHandle = handle
   lastSoundAt = now
+  soundEndsAt = now + SOUND_DURATION
 end
 
 local function AnimateReveal(text, forceSound)

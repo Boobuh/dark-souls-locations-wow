@@ -53,4 +53,4 @@ DarkSoulsLocations/
 
 ## Status
 
-v1.0.4 — discovery sound at most once per 30s, never overlaps.
+v1.0.5 — discovery sound plays fully to the end; at most once per 30s.

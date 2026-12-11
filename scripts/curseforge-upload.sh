@@ -4,7 +4,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-ZIP="${CF_ZIP:-$ROOT/dist/DarkSoulsLocations-1.0.4.zip}"
+ZIP="${CF_ZIP:-$ROOT/dist/DarkSoulsLocations-1.0.5.zip}"
 TOKEN="${CF_API_TOKEN:?Set CF_API_TOKEN from https://authors.curseforge.com/account/api-tokens}"
 PROJECT_ID="${CF_PROJECT_ID:?Set CF_PROJECT_ID from the project URL}"
 
@@ -25,7 +25,7 @@ fi
 
 METADATA="$(jq -nc \
   --arg cl "$(cat "$ROOT/CHANGELOG.md")" \
-  --arg dn "Dark Souls Locations 1.0.4" \
+  --arg dn "Dark Souls Locations 1.0.5" \
   --argjson gv "$GAME_IDS" \
   '{changelog:$cl, changelogType:"markdown", displayName:$dn, releaseType:"release", gameVersions:$gv}')"
 
