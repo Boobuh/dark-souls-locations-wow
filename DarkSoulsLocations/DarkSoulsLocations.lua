@@ -1,6 +1,6 @@
 --[[
   Dark Souls Locations — Boobuh
-  WoW Forever (Interface 16001)
+  Multi-client: Forever, Retail, MoP/Cata Classic, Anniversary, Titan Reforged, Classic Era
 
   Shows a centered location title with an expanding rule and plays a
   discovery sound when the player enters a new zone / subzone.

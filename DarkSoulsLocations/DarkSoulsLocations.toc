@@ -1,8 +1,8 @@
-## Interface: 16001
+## Interface: 120107, 16001, 50504, 40402, 20506, 38002, 11509
 ## Title: Dark Souls Locations
 ## Notes: Dark Souls-style zone name reveal and discovery sound when you enter a new location.
 ## Author: Boobuh
-## Version: 1.0.5
+## Version: 1.1.0
 ## SavedVariables: DarkSoulsLocationsDB
 ## X-Category: Interface Enhancements
 ## X-Website: https://github.com/Boobuh/dark-souls-locations-wow

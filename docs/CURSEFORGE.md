@@ -2,7 +2,7 @@
 
 Upload ZIP (ready):
 
-`dist/DarkSoulsLocations-1.0.5.zip`
+`dist/DarkSoulsLocations-1.1.0.zip`
 
 ## Project fields
 
@@ -15,29 +15,29 @@ Upload ZIP (ready):
 | License | MIT |
 | Source | https://github.com/Boobuh/dark-souls-locations-wow |
 | Issues | https://github.com/Boobuh/dark-souls-locations-wow/issues |
-| Summary | Dark Souls-style zone name reveal and discovery sound for WoW Forever. |
-| Game versions on file | Forever / `1.60.1` |
+| Summary | Dark Souls-style zone name reveal and discovery sound for WoW (Forever, Retail, Classic flavors). |
+| Game versions on file | Forever / Retail / MoP Classic / Cata Classic / Anniversary / Titan Reforged / Classic Era |
 | Release type | Release |
-| Display name | Dark Souls Locations 1.0.5 |
+| Display name | Dark Souls Locations 1.1.0 |
 
 ## Description (paste)
 
 Dark Souls Locations shows a centered location title when you enter a new zone — serif type, thin expanding rule, discovery sound — inspired by Dark Souls area banners.
 
-Built for **WoW Forever** (`Interface 16001`).
+Works on **Forever**, **Retail**, **MoP Classic**, **Cataclysm Classic**, **Classic Anniversary**, **Titan Reforged**, and **Classic Era** (one ZIP).
 
 - `/dsl test` preview
 - Toggle sound, subzones, and Blizzard zone text
-- Font: Cinzel (SIL OFL)
-- Sound: original CC0 cue (not FromSoftware audio)
+- Font: Cormorant Garamond (SIL OFL)
+- Sound: see `Media/Sounds/SOURCES.md` (not FromSoftware audio)
 
 Source: https://github.com/Boobuh/dark-souls-locations-wow
 
 ## Steps
 
 1. Log in at https://authors.curseforge.com/ as **Boobuh** (GitHub SSO).
-2. Create project → World of Warcraft → fill fields above.
-3. Upload `DarkSoulsLocations-1.0.5.zip`, tag **1.60.1 / Forever**, release type **Release**.
+2. Create project → World of Warcraft → fill fields above (or open existing project).
+3. Upload `DarkSoulsLocations-1.1.0.zip`, tag all supported game versions, release type **Release**.
 4. Wait for moderation. After approval, the listing syncs to the CurseForge app.
 
 ## Upload API (after project exists)

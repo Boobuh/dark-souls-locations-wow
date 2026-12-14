@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Multi-client support in one ZIP: Forever, Retail, MoP Classic, Cataclysm Classic, Classic Anniversary, Titan Reforged, Classic Era.
+- TOC `## Interface` lists current public Interface numbers for each flavor.
+
 ## 1.0.5
 
 - Discovery sound plays through to the end (~5.8s including a short pad); it is never cut off mid-cue.

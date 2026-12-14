@@ -1,15 +1,21 @@
-# Dark Souls Locations (WoW Forever)
+# Dark Souls Locations
 
-A World of Warcraft: **Forever** addon that shows zone names the way Dark Souls announces a new area — centered serif title, thin expanding rule, discovery sound.
+A World of Warcraft addon that shows zone names the way Dark Souls announces a new area — centered serif title, thin expanding rule, discovery sound.
 
 **Author:** Boobuh  
-**Client:** WoW Forever (`Interface 16001`)
+**Clients:** Forever, Retail, MoP Classic, Cataclysm Classic, Classic Anniversary, Titan Reforged, Classic Era (one ZIP)
 
 ## Install
 
-1. Copy the `DarkSoulsLocations` folder into:
+1. Copy the `DarkSoulsLocations` folder into that flavor’s AddOns directory, for example:
 
-   `World of Warcraft/_forever_/Interface/AddOns/`
+   | Client | Folder |
+   | --- | --- |
+   | Forever | `World of Warcraft/_forever_/Interface/AddOns/` |
+   | Retail | `World of Warcraft/_retail_/Interface/AddOns/` |
+   | MoP Classic | `World of Warcraft/_classic_/Interface/AddOns/` |
+   | Classic Era | `World of Warcraft/_classic_era_/Interface/AddOns/` |
+   | Anniversary | `World of Warcraft/_anniversary_/Interface/AddOns/` |
 
 2. Fully restart the client (fonts and sounds are only discovered at startup).
 3. Enable **Dark Souls Locations** on the character select AddOns list.
@@ -53,4 +59,4 @@ DarkSoulsLocations/
 
 ## Status
 
-v1.0.5 — discovery sound plays fully to the end; at most once per 30s.
+v1.1.0 — multi-client Interface support in one ZIP.
