@@ -11,3 +11,7 @@
 docs/cursor-chats/
 
 .cf-env
+
+# Local-only: DS sound dumps (not shipped) + Forever window helpers
+dist/dark_souls_new_area*.ogg
+scripts/wow-forever-*.sh
